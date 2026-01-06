@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Birthday & Memories 💌📸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+
+/* ===== GLOBAL STYLES ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(to bottom, #ffe6f2, #fff6fb);
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #402332;
+}
+
+/* ===== ENVELOPE ===== */
+#envelope-screen { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  background: linear-gradient(to bottom, #ffe6f2, #fff6fb); 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  z-index: 1000; 
+  cursor: pointer; 
+  transition: opacity 1s ease, visibility 1s; 
+}
+
+.envelope-msg { 
+  color: #ff2f7d; 
+  font-size: 1.5rem; 
+  font-weight: bold; 
+  margin-bottom: 40px; 
+  text-align: center; 
+}
+
+.envelope-wrapper { 
+  position: relative; 
+  animation: float 3s ease-in-out infinite; 
+  z-index: 1001; 
+}
+
+.envelope { 
+  position: relative; 
+  width: 340px; 
+  height: 220px; 
+  background: linear-gradient(145deg, #ff2f7d, #ff6b9a); 
+  border-radius: 0 0 18px 18px; 
+  box-shadow: 0 14px 45px rgba(0,0,0,0.4), inset 0 -2px 8px rgba(255,255,255,0.25); 
+  border: 3px solid gold; 
+  overflow: hidden; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.envelope:hover { 
+  transform: scale(1.07) rotateX(5deg); 
+  box-shadow: 0 18px 60px rgba(0,0,0,0.5), inset 0 -2px 12px rgba(255,255,255,0.35); 
+}
+
+.envelope::before { 
+  content: ''; 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  border-left: 170px solid transparent; 
+  border-right: 170px solid transparent; 
+  border-top: 130px solid #ff9ab8; 
+  z-index: 5; 
+  transform-origin: top; 
+  transition: transform 0.6s ease; 
+  border-top-left-radius: 20px; 
+  border-top-right-radius: 20px; 
+}
+
+.paper { 
+  position: absolute; 
+  top: 15px; 
+  left: 20px; 
+  width: 290px; 
+  height: 190px; 
+  background: #fffafc; 
+  transition: transform 0.6s ease; 
+  z-index: 2; 
+  border-radius: 6px; 
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2); 
+}
+
+.seal { 
+  position: absolute; 
+  top: 52%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  font-size: 45px; 
+  z-index: 6; 
+  animation: pulse 1.5s infinite; 
+  text-shadow: 0 0 12px rgba(255,215,0,0.9); 
+}
+
+.open .envelope::before { transform: rotateX(180deg); }
+.open .paper { transform: translateY(-70px); }
+.open .seal { opacity: 0; }
+
+/* ===== LETTER ===== */
+#main-content { 
+  display: none; 
+  opacity: 0; 
+  transition: opacity 1.5s ease; 
+}
+
+.letter-frame {
+  position: relative;
+  width: 90%;
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 18px;
+  border-radius: 20px;
+  background: #ffeff7;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+  border: 3px solid #ff8fb8;
+}
+
+.letter-box {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 14px;
+  line-height: 1.8;
+  font-size: 1.12rem;
+}
+
+.signature {
+  margin-top: 20px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: #ff2f7d;
+  padding-bottom: 20px;
+}
+
+/* Close button */
+.close-button { 
+  position: absolute; 
+  top: 20px; 
+  right: 20px; 
+  background: #ff2f7d; 
+  color: white; 
+  border: none; 
+  border-radius: 50%; 
+  width: 35px; 
+  height: 35px; 
+  font-size: 22px; 
+  font-weight: bold; 
+  cursor: pointer; 
+}
+
+/* ===== SLIDESHOW ===== */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-card {
+  position: absolute;
+  width: 85%;
+  max-width: 700px;
+  height: 600px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1.2s ease;
+}
+
+.photo-card.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.memory-text {
+  padding: 15px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ff2f7d;
+  text-align: center;
+}
+
+/* ===== VIDEO PAGE ===== */
+#video-page {
+  display: none;
+  height: 90vh;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-wrapper {
+  width: 95%;
+  max-width: 300px;
+  background: #ffeff7;
+  padding: 20px;
+  border-radius: 20px;
+  border: 3px solid #ff8fb8;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+video {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.caption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  color: #ff2f7d;
+}
+
+/* ===== BUTTONS ===== */
+.next-button { 
+  position: fixed; 
+  bottom: 20px; 
+  right: 20px; 
+  background: #00bcd4; 
+  color: white; 
+  border: none; 
+  padding: 12px 25px; 
+  border-radius: 30px; 
+}
+
+.home-button { 
+  position: fixed; 
+  bottom: 20px; 
+  left: 20px; 
+  background: #ff2f7d; 
+  color: white; 
+  border: none; 
+  padding: 12px 25px; 
+  border-radius: 30px; 
+}
+
+/* ===== HEART ANIMATION ===== */
+.heart { 
+  position: fixed; 
+  top: -10px; 
+  color: #ff5f9e; 
+  animation: fall 4s linear forwards; 
+  pointer-events: none; 
+  z-index: 999; 
+}
+@keyframes fall { 
+  from { transform: translateY(0);} 
+  to { transform: translateY(110vh);} 
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== BACKGROUND MUSIC ===== -->
+<audio id="bgMusic" loop muted>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== ENVELOPE SCREEN ===== -->
+<div id="envelope-screen">
+  <div class="envelope-msg">A Special Letter For You 💌</div>
+  <div class="envelope-wrapper" id="envelope-wrapper">
+    <div class="envelope" id="envelope">
+      <div class="paper"></div>
+      <div class="seal">❤️</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LETTER ===== -->
+<div id="main-content">
+  <h1>Happy Birthday, My Love ❤️</h1>
+  <div class="letter-frame">
+    <button class="close-button" onclick="closeLetter()">×</button>
+    <div class="letter-box">
+      My love, today is your special day and my heart overflows thinking about you.
+      Thank you for being the most beautiful part of my life. 💗  
+      <span class="signature"><br>Forever yours,<br>Devi 💕</span>
+    </div>
+  </div>
+  <button class="next-button" onclick="navigateToMemories()">Next →</button>
+</div>
+
+<!-- ===== PHOTO SLIDESHOW ===== -->
+<div id="slideshow" style="display:none;">
+  <h1>Our Memories 📸</h1>
+  <div class="slideshow-container">
+    <div class="photo-card"><img src="img1.jpg"><p class="memory-text">Our first photo together 💖</p></div>
+    <div class="photo-card"><img src="img2.jpg"><p class="memory-text">Endless laughs 🥹</p></div>
+    <div class="photo-card"><img src="img3.jpg"><p class="memory-text">Unforgettable moments ❤️</p></div>
+  </div>
+  <button class="next-button" onclick="navigateToVideo()">Next →</button>
+  <button class="home-button" onclick="goBackToLetter()">← Back</button>
+</div>
+
+<!-- ===== VIDEO PAGE ===== -->
+<div id="video-page">
+  <div class="video-wrapper">
+    <h1>Our Love Story 🎥💖</h1>
+    <video controls autoplay>
+      <source src="memory.mp4" type="video/mp4">
+    </video>
+    <div class="caption">
+      Every memory with you is my favorite one ❤️ — Durga
+    </div>
+  </div>
+  <button class="home-button" onclick="goBackToMemories()">← Back</button>
+</div>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+
+let slideIndex = 0;
+let slideshowInterval = null;
+
+/* ===== ENVELOPE CLICK ===== */
+document.getElementById("envelope-wrapper").addEventListener("click", ()=>{
+  document.getElementById("envelope").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById('envelope-screen').style.opacity="0";
+    document.getElementById('envelope-screen').style.visibility="hidden";
+    document.getElementById('main-content').style.display="block";
+    document.getElementById('main-content').style.opacity="1";
+    bgMusic.muted = false;
+    bgMusic.play();
+  },900);
+});
+
+/* ===== LETTER CLOSE BUTTON ===== */
+function closeLetter(){
+  document.getElementById("main-content").style.display="none";
+  document.getElementById('envelope-screen').style.opacity="1";
+  document.getElementById('envelope-screen').style.visibility="visible";
+  document.getElementById("envelope").classList.remove("open");
+  bgMusic.pause();
+  bgMusic.currentTime = 0;
+}
+
+/* ===== NAVIGATION ===== */
+function navigateToMemories(){
+  document.getElementById('main-content').style.display='none';
+  document.getElementById('slideshow').style.display='block';
+  startSlideshow();
+}
+
+function navigateToVideo(){
+  clearInterval(slideshowInterval);
+  document.getElementById('slideshow').style.display='none';
+  document.getElementById('video-page').style.display='flex';
+  bgMusic.pause(); 
+}
+
+function goBackToLetter(){
+  document.getElementById('slideshow').style.display='none';
+  document.getElementById('main-content').style.display='block';
+}
+
+function goBackToMemories(){
+  document.getElementById('video-page').style.display='none';
+  document.getElementById('slideshow').style.display='block';
+  startSlideshow();
+}
+
+/* ===== SLIDESHOW ===== */
+function showSlide(n){
+  const slides = document.querySelectorAll('.photo-card');
+  slides.forEach(s => s.classList.remove('active'));
+  slides[n].classList.add('active');
+}
+
+function startSlideshow(){
+  const slides = document.querySelectorAll('.photo-card');
+  slideIndex = 0;
+  showSlide(slideIndex);
+  if(slideshowInterval) clearInterval(slideshowInterval);
+  slideshowInterval = setInterval(()=>{
+    slideIndex = (slideIndex + 1) % slides.length;
+    showSlide(slideIndex);
+  }, 4000);
+}
+
+/* ===== HEARTS ANIMATION ===== */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=18+Math.random()*22+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),4200);
+},420);
+</script>
+
+</body>
+</html>
